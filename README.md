@@ -80,8 +80,11 @@
 Create `.env.local` in `client/`:
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000
-NEXT_PUBLIC_IMGBB_API_KEY=c39178e06316719bba519eeab062e718
+NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_placeholder
+NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
 ```
 
 ## 🚀 Running the Client
