@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
+import { signInWithGoogle, getGoogleRedirectUser } from '@/lib/firebase';
 import Swal from 'sweetalert2';
 
 export interface User {
@@ -65,6 +66,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             }
           } catch (err) {
             console.warn('Session verification fallback to stored user:', err);
+          }
+        } else {
+          // Handle Firebase redirect fallback result if popup was blocked
+          const redirectUser = await getGoogleRedirectUser();
+          if (redirectUser?.email) {
+            const data = await apiFetch('/api/auth/google', {
+              method: 'POST',
+              body: JSON.stringify({
+                name: redirectUser.displayName || 'Google User',
+                email: redirectUser.email,
+                image:
+                  redirectUser.photoURL ||
+                  'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80',
+              }),
+            });
+            if (data?.token && data?.user) {
+              saveAuthSession(data.token, data.user);
+            }
           }
         }
       } catch (e) {
@@ -159,8 +178,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // If no custom params provided, trigger real Firebase Google Auth popup
       if (!name || !email) {
         try {
-          const { signInWithGoogle } = await import('@/lib/firebase');
           const fbUser = await signInWithGoogle();
+          if (!fbUser) {
+            // Redirecting via signInWithRedirect fallback
+            return false;
+          }
           name = fbUser.displayName || 'Google User';
           email = fbUser.email || undefined;
           image = fbUser.photoURL || undefined;
@@ -168,10 +190,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           if (fbErr?.code === 'auth/popup-closed-by-user' || fbErr?.code === 'auth/cancelled-popup-request') {
             return false;
           }
-          console.warn('Firebase popup notice:', fbErr);
-          // Fallback to demo Google user if popup fails or offline
-          name = name || 'Google Verified User';
-          email = email || 'verified.google@hireloop.com';
+          let friendlyMsg = fbErr?.message || 'Firebase Google authentication failed.';
+          if (fbErr?.code === 'auth/unauthorized-domain') {
+            friendlyMsg = `Domain "${window.location.hostname}" is not authorized in Firebase Console -> Authentication -> Settings -> Authorized domains.`;
+          } else if (fbErr?.code === 'auth/operation-not-allowed') {
+            friendlyMsg = 'Google Sign-In provider is not enabled in Firebase Console -> Authentication -> Sign-in method.';
+          }
+          Swal.fire({
+            icon: 'error',
+            title: 'Google Authentication Error',
+            text: friendlyMsg,
+          });
+          return false;
         }
       }
 
