@@ -42,7 +42,10 @@ export default function AddEquipmentPage() {
 
     setUploading(true);
     try {
-      const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY || 'c39178e06316719bba519eeab062e718';
+      const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+      if (!apiKey) {
+        throw new Error('ImgBB API key is not configured');
+      }
       const formData = new FormData();
       formData.append('image', file);
 
@@ -131,20 +134,20 @@ export default function AddEquipmentPage() {
     <div className="max-w-4xl space-y-6">
       {/* Page Title (Matching Video Frame 10) */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-stone-100 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
           List New Machinery or Gear
         </h1>
-        <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
           Provide accurate specs, images, and rental rates to get verified and rented faster.
         </p>
       </div>
 
-      <div className="p-8 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm">
+      <div className="p-8 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm">
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Equipment Name & Category */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Equipment Name *
               </label>
               <input
@@ -153,18 +156,18 @@ export default function AddEquipmentPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Caterpillar Excavator 320D"
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Category *
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               >
                 {categories.map((c) => (
                   <option key={c} value={c}>
@@ -177,7 +180,7 @@ export default function AddEquipmentPage() {
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Description *
             </label>
             <textarea
@@ -186,14 +189,14 @@ export default function AddEquipmentPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Detailed equipment specifications, power, dimensions, operational advice..."
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
             />
           </div>
 
           {/* Rate, Term, Quantity */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Rental Price (৳ / $) *
               </label>
               <input
@@ -203,18 +206,18 @@ export default function AddEquipmentPage() {
                 value={rentalPrice}
                 onChange={(e) => setRentalPrice(e.target.value)}
                 placeholder="100"
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Rental Type *
               </label>
               <select
                 value={rentalType}
                 onChange={(e) => setRentalType(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               >
                 <option value="Daily">Daily</option>
                 <option value="Weekly">Weekly</option>
@@ -223,7 +226,7 @@ export default function AddEquipmentPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Available Quantity *
               </label>
               <input
@@ -233,7 +236,7 @@ export default function AddEquipmentPage() {
                 value={availableQuantity}
                 onChange={(e) => setAvailableQuantity(e.target.value)}
                 placeholder="1"
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
           </div>
@@ -241,7 +244,7 @@ export default function AddEquipmentPage() {
           {/* Brand, Model, Condition */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Brand
               </label>
               <input
@@ -249,12 +252,12 @@ export default function AddEquipmentPage() {
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 placeholder="e.g. Caterpillar, Canon"
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Model
               </label>
               <input
@@ -262,18 +265,18 @@ export default function AddEquipmentPage() {
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 placeholder="e.g. CAT 320D"
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
                 Condition
               </label>
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               >
                 <option value="Like New">Like New</option>
                 <option value="Excellent">Excellent</option>
@@ -285,7 +288,7 @@ export default function AddEquipmentPage() {
 
           {/* Location */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Location (City, Area) *
             </label>
             <input
@@ -294,17 +297,17 @@ export default function AddEquipmentPage() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Dhaka, Bangladesh"
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
             />
           </div>
 
           {/* ImgBB Image Upload & Manual URL Area (Matching Video Frame 10) */}
           <div className="space-y-3">
-            <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
               Equipment & Machinery Images (ImgBB Hosted)
             </label>
 
-            <div className="border-2 border-dashed border-stone-300 dark:border-stone-700 rounded-2xl p-6 text-center hover:border-orange-500 transition">
+            <div className="border-2 border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl p-6 text-center hover:border-orange-500 transition">
               <input
                 type="file"
                 id="file-upload"
@@ -319,17 +322,17 @@ export default function AddEquipmentPage() {
                 <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-950/60 text-orange-600 flex items-center justify-center">
                   <Upload className="w-6 h-6" />
                 </div>
-                <p className="text-xs font-bold text-stone-800 dark:text-stone-200">
+                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
                   {uploading ? 'Uploading to ImgBB...' : 'Click to browse or drag and drop images'}
                 </p>
-                <p className="text-[11px] text-stone-400">
+                <p className="text-[11px] text-slate-400">
                   Upload photos directly from your device (JPEG, PNG, WEBP, GIF, max 10MB)
                 </p>
               </label>
             </div>
 
             <div>
-              <p className="text-xs text-stone-500 mb-1">
+              <p className="text-xs text-slate-500 mb-1">
                 Or add image URL manually:
               </p>
               <input
@@ -337,14 +340,14 @@ export default function AddEquipmentPage() {
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="https://images.unsplash.com/photo-..."
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
           </div>
 
           {/* Rental Terms & Conditions */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Rental Terms & Conditions
             </label>
             <textarea
@@ -352,7 +355,7 @@ export default function AddEquipmentPage() {
               value={rentalTerms}
               onChange={(e) => setRentalTerms(e.target.value)}
               placeholder="Operator requirements, fuel policies, deposit instructions..."
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
             />
           </div>
 
