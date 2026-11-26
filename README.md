@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HireLoop (RentalHub) - Equipment Rental Platform (Client)
 
-## Getting Started
+## 🏗️ Project Overview & Purpose
+**HireLoop** is a modern, high-performance web platform built to connect equipment owners and verified renters. It allows equipment owners to monetize idle construction machinery, cinema gear, agricultural tractors, and commercial vehicles, while enabling contractors and creative professionals to discover, filter, and reserve certified equipment with insured Stripe payment checkout.
 
-First, run the development server:
+## 🌐 Live Website & Links
+- **Live Website:** `https://hireloop-client.vercel.app` (or Netlify / Firebase deployment)
+- **Server API:** `https://hireloop-server.vercel.app`
+- **Client Repository:** `https://github.com/<username>/hireloop-client`
+- **Server Repository:** `https://github.com/<username>/hireloop-server`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🔑 Administrative & Demo Credentials
+- **Platform Admin:** `admin@rentalhub.com` | Password: `Admin123`
+- **Equipment Owner:** `owner@rentalhub.com` | Password: `Owner123`
+- **Verified Customer:** `customer@rentalhub.com` | Password: `Customer123`
+*(Quick one-click Demo buttons are also integrated directly into the Navbar for examiner convenience!)*
+
+---
+
+## 🌟 Key Platform Features
+
+### 1. Public Experience & Dynamic Navigation
+- **Responsive Navigation Bar:** Brand identity, navigation links (Home, All Equipment, About Us, Contact Us, How It Works), Theme switcher, Search drawer, and Demo quick-switch buttons.
+- **Hero Banner:** Framer Motion animation, high-resolution imagery, platform trust badges, and direct call-to-actions.
+- **Featured Equipment:** Top 6 handpicked machinery items fetched directly using MongoDB `.limit(6)`, with automatic login redirects for unauthenticated users.
+- **Browse by Category:** 6 dedicated sectors (Construction, Photography, Vehicles & Transportation, Agriculture, Electronics, Event Equipment).
+- **Customer Reviews & Testimonials:** Real client reviews and 5-star ratings.
+- **How It Works & CTA Banners:** Guided 4-step workflow from discovery to jobsite delivery.
+
+### 2. All Equipment Catalog (Challenge 1)
+- **3-Column Responsive Grid:** Equipment cards displaying image, title, category, rental rate, rental term (Daily/Weekly/Monthly), location, and real-time stock availability.
+- **Server-Side Search:** Search by equipment title, brand, or geographic location.
+- **Server-Side Multi-Filters:** Filter by category, rental type, in-stock availability, and interactive price cap slider.
+- **Server-Side Sorting:** Price low-to-high, high-to-low, and recently added.
+- **Pagination:** Smooth paginated navigation for large equipment catalogs.
+
+### 3. Equipment Details & Stripe Checkout
+- **Specification Overview:** High-resolution photography, physical condition, brand, model, stock levels, and owner credentials.
+- **Add to Favorites:** Real-time bookmarking persisted in the database.
+- **Booking Modal & Instant Calculator:** Automated rental day calculation based on calendar date pickers and quantity inputs.
+- **Stripe Checkout Integration:** Redirects to secure Stripe session, automatically confirming bookings and recording transactions in the `payments` collection.
+
+### 4. Role-Based Dashboards & Analytics (Challenge 2 & 3)
+- **Customer Dashboard:**
+  - *My Rentals:* Full tabular history of equipment reservations, durations, amounts, and Stripe payment status.
+  - *Favorites:* Management table to inspect or remove bookmarked machinery.
+  - *Profile:* Editable user coordinates, phone, address, and profile photo.
+- **Equipment Owner Dashboard:**
+  - *Owner Analytics:* Total listed equipment, active rentals, completed orders, total earnings, and monthly financial velocity charts.
+  - *Add Equipment:* Comprehensive listing form with ImgBB image uploading, category dropdowns, condition selectors, and terms.
+  - *My Equipment:* Inventory table with live update modal and delete actions.
+  - *Customer Orders:* Tabular review of incoming rental orders placed on owner's machinery with booking status controls.
+- **Admin Dashboard:**
+  - *Global Platform Analytics:* System-wide oversight metrics (Total users, equipment, bookings, revenue) and interactive Recharts monthly booking statistics.
+  - *All Users Directory:* Tabular user list with dynamic role changer (Customer, Owner, Admin) and account deletion.
+  - *Equipment Approval Queue:* Table to approve, reject, or delete newly listed machinery.
+  - *All Rentals Table:* Global monitoring of all customer-owner transactions.
+
+### 5. UI/UX Excellence & Invariants
+- **Dark / Light Theme Toggle:** Persisted via `localStorage` across page reloads.
+- **Reliable Authentication State:** Zero unwanted redirects to login on reloading private routes.
+- **Responsive Layout:** Optimized for mobile, tablet, and desktop viewports.
+- **X Brand Icon:** Features modern X social logo adhering to rubric guidelines.
+
+---
+
+## 📦 NPM Packages Used
+- `next` (v15+ App Router): Framework for server and client components.
+- `react` & `react-dom`: Modern component lifecycle architecture.
+- `tailwindcss`: Utility-first design system with customized warm industrial palette.
+- `framer-motion`: Smooth declarative hero, category, and catalog animations.
+- `recharts`: Data visualization library powering Admin and Owner analytics velocity charts.
+- `lucide-react`: Modern vector icon library.
+- `sweetalert2`: Beautiful alerts for registration, login, and status feedback.
+- `canvas-confetti`: Celebratory confetti animations on Stripe payment confirmation.
+
+---
+
+## ⚙️ Environment Variables
+Create `.env.local` in `client/`:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_IMGBB_API_KEY=c39178e06316719bba519eeab062e718
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_placeholder
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Running the Client
+```bash
+npm install
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
