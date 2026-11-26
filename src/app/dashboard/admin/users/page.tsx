@@ -111,16 +111,16 @@ export default function AllUsersPage() {
       {/* Title & Filter Tabs (Matching Video Frame 11) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-stone-100 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
             Registered Users ({users.length})
           </h1>
-          <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Assign platform roles, manage permissions, or delete accounts
           </p>
         </div>
 
         {/* Filter Pills (All, Customer, Owner, Admin) */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 self-start sm:self-auto">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-zinc-700 self-start sm:self-auto">
           {['All', 'Customer', 'Owner', 'Admin'].map((tab) => (
             <button
               key={tab}
@@ -128,7 +128,7 @@ export default function AllUsersPage() {
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                 roleFilter === tab
                   ? 'bg-orange-600 text-white shadow-sm'
-                  : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {tab}
@@ -139,27 +139,27 @@ export default function AllUsersPage() {
 
       {/* Search Input Bar (Matching Video Frame 11) */}
       <div className="relative max-w-md">
-        <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+        <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search users by name or email..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs focus:outline-none focus:ring-2 focus:ring-orange-600"
+          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-orange-600"
         />
       </div>
 
       {/* Users Table (Matching Video Frame 11) */}
       {loading ? (
-        <div className="p-12 text-center text-stone-500">
+        <div className="p-12 text-center text-slate-500">
           <div className="w-8 h-8 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
           <p className="text-sm font-semibold">Loading users directory...</p>
         </div>
       ) : (
-        <div className="rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm overflow-hidden">
+        <div className="rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-50 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 text-stone-500 uppercase tracking-wider font-bold">
+              <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-zinc-800 text-slate-500 uppercase tracking-wider font-bold">
                 <tr>
                   <th className="px-6 py-4">User</th>
                   <th className="px-6 py-4">Email</th>
@@ -170,9 +170,9 @@ export default function AllUsersPage() {
               </thead>
               <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                 {filteredUsers.map((u) => (
-                  <tr key={u._id} className="hover:bg-stone-50/50 dark:hover:bg-stone-800/30 transition">
+                  <tr key={u._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition">
                     {/* User info */}
-                    <td className="px-6 py-4 font-bold text-stone-900 dark:text-stone-100">
+                    <td className="px-6 py-4 font-bold text-slate-900 dark:text-slate-100">
                       <div className="flex items-center gap-3">
                         <img
                           src={
@@ -180,14 +180,14 @@ export default function AllUsersPage() {
                             'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80'
                           }
                           alt=""
-                          className="w-9 h-9 rounded-full object-cover shrink-0 border border-stone-200 dark:border-stone-700"
+                          className="w-9 h-9 rounded-full object-cover shrink-0 border border-slate-200 dark:border-zinc-700"
                         />
                         <span>{u.name}</span>
                       </div>
                     </td>
 
                     {/* Email */}
-                    <td className="px-6 py-4 font-mono text-stone-600 dark:text-stone-300">
+                    <td className="px-6 py-4 font-mono text-slate-600 dark:text-slate-300">
                       {u.email}
                     </td>
 
@@ -201,7 +201,7 @@ export default function AllUsersPage() {
                             ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/50'
                             : u.role === 'owner'
                             ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/50'
-                            : 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-700'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-zinc-700'
                         }`}
                       >
                         <option value="customer">Customer</option>
@@ -211,7 +211,7 @@ export default function AllUsersPage() {
                     </td>
 
                     {/* Joined Date */}
-                    <td className="px-6 py-4 text-stone-500">
+                    <td className="px-6 py-4 text-slate-500">
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
 
@@ -219,7 +219,7 @@ export default function AllUsersPage() {
                     <td className="px-6 py-4 text-right">
                       <button
                         onClick={() => handleDeleteUser(u._id, u.name)}
-                        className="p-2 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
+                        className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
                         title="Delete user account"
                       >
                         <Trash2 className="w-4 h-4" />

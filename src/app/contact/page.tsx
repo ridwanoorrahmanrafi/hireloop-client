@@ -34,10 +34,10 @@ export default function ContactPage() {
         <span className="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100 dark:bg-orange-950/60 px-3 py-1 rounded-full">
           Get in Touch
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-stone-100 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
           Contact Our Operations Center
         </h1>
-        <p className="text-sm text-stone-600 dark:text-stone-400">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           Have inquiries regarding equipment specifications, custom rental contracts, or fleet owner onboarding? We are here to assist.
         </p>
       </div>
@@ -45,43 +45,43 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Contact Info Cards */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm flex items-start gap-4">
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/60 text-orange-600 flex items-center justify-center shrink-0">
               <MapPin className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-stone-900 dark:text-stone-100">Regional Dispatch Office</h3>
-              <p className="text-xs text-stone-500 mt-1">Plot 28, Industrial District, Gulshan-2, Dhaka 1212, Bangladesh</p>
+              <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">Regional Dispatch Office</h3>
+              <p className="text-xs text-slate-500 mt-1">Plot 28, Industrial District, Gulshan-2, Dhaka 1212, Bangladesh</p>
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm flex items-start gap-4">
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/60 text-orange-600 flex items-center justify-center shrink-0">
               <Phone className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-stone-900 dark:text-stone-100">Telephone Hotline</h3>
-              <p className="text-xs text-stone-500 mt-1">+880 1700-000000 / +880 1900-111222 (24/7 Site Support)</p>
+              <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">Telephone Hotline</h3>
+              <p className="text-xs text-slate-500 mt-1">+880 1700-000000 / +880 1900-111222 (24/7 Site Support)</p>
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm flex items-start gap-4">
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/60 text-orange-600 flex items-center justify-center shrink-0">
               <Mail className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-stone-900 dark:text-stone-100">Email Inquiries</h3>
-              <p className="text-xs text-stone-500 mt-1">operations@hireloop.com | support@rentalhub.com</p>
+              <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">Email Inquiries</h3>
+              <p className="text-xs text-slate-500 mt-1">operations@hireloop.com | support@rentalhub.com</p>
             </div>
           </div>
         </div>
 
         {/* Contact Form */}
-        <div className="lg:col-span-7 p-8 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm">
+        <div className="lg:col-span-7 p-8 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                   Your Name
                 </label>
                 <input
@@ -90,12 +90,12 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Tariq Ahmed"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                   Email Address
                 </label>
                 <input
@@ -104,13 +104,13 @@ export default function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tariq@company.com"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                 Subject
               </label>
               <input
@@ -119,12 +119,12 @@ export default function ContactPage() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Bulk machinery hire inquiry"
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                 Message Content
               </label>
               <textarea
@@ -133,7 +133,7 @@ export default function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="State equipment requirements, timeline, project location..."
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
               />
             </div>
 

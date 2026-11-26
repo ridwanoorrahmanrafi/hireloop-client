@@ -52,8 +52,8 @@ function PaymentSuccessContent() {
   }, [bookingId, sessionId]);
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-[#faf8f5] dark:bg-[#121110]">
-      <div className="w-full max-w-lg bg-white dark:bg-[#1a1816] rounded-3xl p-8 sm:p-10 border border-stone-200 dark:border-stone-800 shadow-2xl text-center space-y-6">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-[#f8fafc] dark:bg-[#09090b]">
+      <div className="w-full max-w-lg bg-white dark:bg-[#121215] rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-zinc-800 shadow-2xl text-center space-y-6">
         {/* Success Icon (Matching Video Frame 8) */}
         <div className="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-inner">
           <CheckCircle2 className="w-10 h-10" />
@@ -63,52 +63,52 @@ function PaymentSuccessContent() {
           <span className="text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
             Payment Confirmed
           </span>
-          <h2 className="text-3xl font-black text-stone-900 dark:text-stone-100 mt-3 tracking-tight">
+          <h2 className="text-3xl font-black text-slate-900 dark:text-slate-100 mt-3 tracking-tight">
             Booking Reserved Successfully!
           </h2>
-          <p className="text-sm text-stone-500 dark:text-stone-400 mt-2">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
             Your payment has been processed and equipment reserved. The owner will prepare your order.
           </p>
         </div>
 
         {/* Booking Details Card (Matching Video Frame 8) */}
-        <div className="p-5 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-left space-y-3 text-xs">
-          <div className="flex justify-between border-b border-stone-200 dark:border-stone-800 pb-2">
-            <span className="text-stone-500">Booking ID:</span>
-            <span className="font-mono font-bold text-stone-900 dark:text-stone-100">
+        <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-zinc-800 text-left space-y-3 text-xs">
+          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+            <span className="text-slate-500">Booking ID:</span>
+            <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
               {bookingId || '6af9d966ba7c5e98d0964ef6'}
             </span>
           </div>
 
-          <div className="flex justify-between border-b border-stone-200 dark:border-stone-800 pb-2">
-            <span className="text-stone-500">Equipment:</span>
-            <span className="font-bold text-stone-900 dark:text-stone-100">
+          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+            <span className="text-slate-500">Equipment:</span>
+            <span className="font-bold text-slate-900 dark:text-slate-100">
               {booking?.equipmentName || 'Certified Rental Machinery'}
             </span>
           </div>
 
-          <div className="flex justify-between border-b border-stone-200 dark:border-stone-800 pb-2">
-            <span className="text-stone-500">Rental Duration:</span>
-            <span className="font-bold text-stone-900 dark:text-stone-100">
+          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+            <span className="text-slate-500">Rental Duration:</span>
+            <span className="font-bold text-slate-900 dark:text-slate-100">
               {booking?.rentalDuration || '1 week'}
             </span>
           </div>
 
-          <div className="flex justify-between border-b border-stone-200 dark:border-stone-800 pb-2">
-            <span className="text-stone-500">Quantity Reserved:</span>
-            <span className="font-bold text-stone-900 dark:text-stone-100">
+          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+            <span className="text-slate-500">Quantity Reserved:</span>
+            <span className="font-bold text-slate-900 dark:text-slate-100">
               {booking?.requiredQuantity || 1} unit
             </span>
           </div>
 
-          <div className="flex justify-between border-b border-stone-200 dark:border-stone-800 pb-2">
-            <span className="text-stone-500">Payment Status:</span>
+          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+            <span className="text-slate-500">Payment Status:</span>
             <span className="font-bold text-emerald-600 uppercase tracking-wider">
               Paid via Stripe
             </span>
           </div>
 
-          <div className="flex justify-between pt-1 text-sm font-black text-stone-900 dark:text-stone-100">
+          <div className="flex justify-between pt-1 text-sm font-black text-slate-900 dark:text-slate-100">
             <span>Total Paid:</span>
             <span className="text-orange-600">
               ৳{booking?.totalAmount || '350'}
@@ -116,7 +116,7 @@ function PaymentSuccessContent() {
           </div>
         </div>
 
-        <p className="text-[11px] text-stone-400 flex items-center justify-center gap-1.5">
+        <p className="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
           <CreditCard className="w-3.5 h-3.5" />
           <span>Guaranteed rental booking backed by HireLoop customer protection</span>
         </p>
@@ -132,7 +132,7 @@ function PaymentSuccessContent() {
           </Link>
           <Link
             href="/equipment"
-            className="flex-1 py-3.5 px-4 rounded-xl border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 font-semibold text-sm transition"
+            className="flex-1 py-3.5 px-4 rounded-xl border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition"
           >
             Browse More Equipment
           </Link>

@@ -216,7 +216,7 @@ function EquipmentDetailContent({
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center space-y-4">
         <div className="w-12 h-12 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-sm font-semibold text-stone-500">Loading equipment details...</p>
+        <p className="text-sm font-semibold text-slate-500">Loading equipment details...</p>
       </div>
     );
   }
@@ -225,7 +225,7 @@ function EquipmentDetailContent({
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
         <h2 className="text-2xl font-bold">Equipment Not Found</h2>
-        <p className="text-stone-500">The requested equipment listing may have been unlisted or removed.</p>
+        <p className="text-slate-500">The requested equipment listing may have been unlisted or removed.</p>
         <Link href="/equipment" className="inline-block px-6 py-2.5 rounded-xl bg-orange-600 text-white font-bold">
           Back to Equipment Catalog
         </Link>
@@ -236,7 +236,7 @@ function EquipmentDetailContent({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Breadcrumb Navigation */}
-      <div className="flex items-center gap-2 text-xs font-semibold text-stone-500 uppercase tracking-wider">
+      <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
         <Link href="/" className="hover:text-orange-600">Home</Link>
         <span>/</span>
         <Link href="/equipment" className="hover:text-orange-600">Equipment</Link>
@@ -248,13 +248,13 @@ function EquipmentDetailContent({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Left Column: Image & Details */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="relative rounded-3xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-800 shadow-md">
+          <div className="relative rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-zinc-800 shadow-md">
             <img
               src={equipment.image}
               alt={equipment.name}
-              className="w-full h-[420px] object-cover"
+              className="w-full h-64 sm:h-80 md:h-[420px] object-cover"
             />
-            <div className="absolute top-4 left-4 bg-stone-900/80 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-xl font-bold">
+            <div className="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-xl font-bold">
               {equipment.category}
             </div>
 
@@ -262,53 +262,53 @@ function EquipmentDetailContent({
             <button
               onClick={handleToggleFavorite}
               disabled={favoriteLoading}
-              className="absolute top-4 right-4 p-3 rounded-full bg-white/90 dark:bg-stone-900/90 text-stone-700 dark:text-stone-200 hover:text-red-500 shadow-md transition"
+              className="absolute top-4 right-4 p-3 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:text-red-500 shadow-md transition"
               title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
             >
               <Heart
                 className={`w-6 h-6 ${
-                  isFavorite ? 'fill-red-500 text-red-500' : 'text-stone-700 dark:text-stone-300'
+                  isFavorite ? 'fill-red-500 text-red-500' : 'text-slate-700 dark:text-slate-300'
                 }`}
               />
             </button>
           </div>
 
           {/* Description */}
-          <div className="p-8 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 space-y-4">
-            <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100">
+          <div className="p-8 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 space-y-4">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Overview & Specifications
             </h3>
-            <p className="text-stone-600 dark:text-stone-300 text-sm leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
               {equipment.description}
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-stone-100 dark:border-stone-800">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100 dark:border-zinc-800">
               <div>
-                <p className="text-xs text-stone-400 font-semibold uppercase">Condition</p>
-                <p className="text-sm font-bold text-stone-800 dark:text-stone-200 mt-0.5">{equipment.condition}</p>
+                <p className="text-xs text-slate-400 font-semibold uppercase">Condition</p>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">{equipment.condition}</p>
               </div>
               <div>
-                <p className="text-xs text-stone-400 font-semibold uppercase">Brand</p>
-                <p className="text-sm font-bold text-stone-800 dark:text-stone-200 mt-0.5">{equipment.brand || 'Verified OEM'}</p>
+                <p className="text-xs text-slate-400 font-semibold uppercase">Brand</p>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">{equipment.brand || 'Verified OEM'}</p>
               </div>
               <div>
-                <p className="text-xs text-stone-400 font-semibold uppercase">Model</p>
-                <p className="text-sm font-bold text-stone-800 dark:text-stone-200 mt-0.5">{equipment.model || 'Standard Spec'}</p>
+                <p className="text-xs text-slate-400 font-semibold uppercase">Model</p>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5">{equipment.model || 'Standard Spec'}</p>
               </div>
               <div>
-                <p className="text-xs text-stone-400 font-semibold uppercase">Availability</p>
+                <p className="text-xs text-slate-400 font-semibold uppercase">Availability</p>
                 <p className="text-sm font-bold text-emerald-600 mt-0.5">{equipment.availableQuantity} in stock</p>
               </div>
             </div>
           </div>
 
           {/* Rental Terms and Conditions (Rubric Specification) */}
-          <div className="p-8 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 space-y-3">
-            <div className="flex items-center gap-2 text-stone-900 dark:text-stone-100 font-bold text-lg">
+          <div className="p-8 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 space-y-3">
+            <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-lg">
               <FileText className="w-5 h-5 text-orange-600" />
               <span>Rental Terms & Conditions</span>
             </div>
-            <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {equipment.rentalTerms ||
                 'Equipment must be operated by certified personnel. Standard insurance coverage included. The renter is responsible for daily fuel, fluid inspection, and returning the machine in cleaned operational condition.'}
             </p>
@@ -317,32 +317,32 @@ function EquipmentDetailContent({
 
         {/* Right Column: Pricing, Owner info & Book CTA */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-8 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-xl space-y-6 sticky top-28">
+          <div className="p-8 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-xl space-y-6 sticky top-28">
             <div>
-              <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                 Rental Rate
               </span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-4xl font-black text-orange-600">
                   ৳{equipment.rentalPrice}
                 </span>
-                <span className="text-sm text-stone-500 font-semibold">
+                <span className="text-sm text-slate-500 font-semibold">
                   / {equipment.rentalType}
                 </span>
               </div>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-stone-100 dark:border-stone-800 text-sm">
+            <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-zinc-800 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-stone-500">Location:</span>
-                <span className="font-semibold text-stone-800 dark:text-stone-200 flex items-center gap-1">
+                <span className="text-slate-500">Location:</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
                   <MapPin className="w-4 h-4 text-orange-600" />
                   {equipment.location}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-stone-500">Payment Protection:</span>
+                <span className="text-slate-500">Payment Protection:</span>
                 <span className="font-semibold text-emerald-600 flex items-center gap-1">
                   <ShieldCheck className="w-4 h-4" />
                   Stripe Escrow Insured
@@ -351,16 +351,16 @@ function EquipmentDetailContent({
             </div>
 
             {/* Owner Information Card (Rubric requirement) */}
-            <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800 flex items-center gap-3">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-zinc-800 flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-amber-700 font-bold shrink-0">
                 <User className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-xs text-stone-400 font-semibold uppercase">Equipment Owner</p>
-                <h4 className="text-sm font-bold text-stone-900 dark:text-stone-100">
+                <p className="text-xs text-slate-400 font-semibold uppercase">Equipment Owner</p>
+                <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   {equipment.ownerName || 'Verified Equipment Partner'}
                 </h4>
-                <p className="text-xs text-stone-500">{equipment.ownerEmail || 'partner@hireloop.com'}</p>
+                <p className="text-xs text-slate-500">{equipment.ownerEmail || 'partner@hireloop.com'}</p>
               </div>
             </div>
 
@@ -374,7 +374,7 @@ function EquipmentDetailContent({
               <span>{equipment.availableQuantity > 0 ? 'Book Equipment Now' : 'Currently Unavailable'}</span>
             </button>
 
-            <p className="text-center text-xs text-stone-400">
+            <p className="text-center text-xs text-slate-400">
               No immediate deduction until reservation is confirmed by owner.
             </p>
           </div>
@@ -384,19 +384,19 @@ function EquipmentDetailContent({
       {/* BOOKING MODAL (Rubric Specification) */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto animate-fadeIn">
-          <div className="bg-white dark:bg-[#1a1816] rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-stone-200 dark:border-stone-800 shadow-2xl relative my-8">
+          <div className="bg-white dark:bg-[#121215] rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200 dark:border-zinc-800 shadow-2xl relative my-8">
             <button
               onClick={() => setModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition"
+              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="space-y-1 mb-6">
-              <h3 className="text-2xl font-black text-stone-900 dark:text-stone-100">
+              <h3 className="text-2xl font-black text-slate-900 dark:text-slate-100">
                 Book {equipment.name}
               </h3>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-slate-500">
                 Specify duration, delivery requirements, and review Stripe payment total
               </p>
             </div>
@@ -404,7 +404,7 @@ function EquipmentDetailContent({
             <form onSubmit={handleBookingSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                     Rental Start Date
                   </label>
                   <input
@@ -413,12 +413,12 @@ function EquipmentDetailContent({
                     value={startDate}
                     min={new Date().toISOString().split('T')[0]}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                     Rental End Date
                   </label>
                   <input
@@ -427,14 +427,14 @@ function EquipmentDetailContent({
                     value={endDate}
                     min={startDate || new Date().toISOString().split('T')[0]}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                     Required Quantity (Max: {equipment.availableQuantity})
                   </label>
                   <input
@@ -444,12 +444,12 @@ function EquipmentDetailContent({
                     required
                     value={requiredQuantity}
                     onChange={(e) => setRequiredQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                     Contact Phone Number
                   </label>
                   <input
@@ -458,13 +458,13 @@ function EquipmentDetailContent({
                     value={contactNumber}
                     onChange={(e) => setContactNumber(e.target.value)}
                     placeholder="+880 1700-000000"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                   Delivery Site Address
                 </label>
                 <input
@@ -473,12 +473,12 @@ function EquipmentDetailContent({
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
                   placeholder="Plot 14, Industrial Avenue, Dhaka"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                   Additional Notes (Optional)
                 </label>
                 <textarea
@@ -486,17 +486,17 @@ function EquipmentDetailContent({
                   value={additionalNotes}
                   onChange={(e) => setAdditionalNotes(e.target.value)}
                   placeholder="e.g. Please provide operator or delivery before 8:00 AM"
-                  className="w-full px-3.5 py-2 rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-xs focus:outline-none focus:ring-2 focus:ring-orange-600"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-orange-600"
                 />
               </div>
 
               {/* Price Calculation Summary (Rubric Requirement) */}
               <div className="p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/40 space-y-2">
-                <div className="flex justify-between text-xs text-stone-600 dark:text-stone-300">
+                <div className="flex justify-between text-xs text-slate-600 dark:text-slate-300">
                   <span>Calculated Duration:</span>
                   <span className="font-bold">{days} day(s)</span>
                 </div>
-                <div className="flex justify-between text-xs text-stone-600 dark:text-stone-300">
+                <div className="flex justify-between text-xs text-slate-600 dark:text-slate-300">
                   <span>Rate:</span>
                   <span>৳{unitPrice} x {requiredQuantity} unit(s) x {days} day(s)</span>
                 </div>
@@ -510,7 +510,7 @@ function EquipmentDetailContent({
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="flex-1 py-3 rounded-xl border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 font-semibold text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition"
+                  className="flex-1 py-3 rounded-xl border border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-slate-300 font-semibold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   Cancel
                 </button>
@@ -538,7 +538,7 @@ export default function EquipmentDetailPage(props: {
       fallback={
         <div className="max-w-7xl mx-auto px-4 py-20 text-center space-y-4">
           <div className="w-12 h-12 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-stone-500">Loading equipment details...</p>
+          <p className="text-sm font-semibold text-slate-500">Loading equipment details...</p>
         </div>
       }
     >

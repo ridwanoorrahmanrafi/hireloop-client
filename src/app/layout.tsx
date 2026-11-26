@@ -7,7 +7,12 @@ import { AuthProvider } from '@/context/AuthContext';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+  variable: '--font-sans',
+});
 
 export const metadata: Metadata = {
   title: 'HireLoop | Industrial & Commercial Equipment Rental Platform',
@@ -22,15 +27,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full scroll-smooth">
-      <body className={`${inter.className} min-h-screen flex flex-col bg-[#faf8f5] dark:bg-[#121110] text-stone-900 dark:text-stone-100 transition-colors duration-200 antialiased`}>
+    <html lang="en" className="h-full scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body suppressHydrationWarning className={`${inter.variable} ${inter.className} min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#09090b] text-slate-900 dark:text-slate-100 transition-colors duration-200 antialiased`}>
         <ThemeProvider>
           <AuthProvider>
-            <Suspense fallback={<header className="h-20 bg-[#faf8f5] dark:bg-[#151413] border-b border-stone-200" />}>
+            <Suspense fallback={<header className="h-20 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800" />}>
               <Navbar />
             </Suspense>
             <main className="flex-1">
-              <Suspense fallback={<div className="p-12 text-center text-stone-400">Loading...</div>}>
+              <Suspense fallback={<div className="p-12 text-center text-slate-400">Loading platform...</div>}>
                 {children}
               </Suspense>
             </main>

@@ -67,34 +67,34 @@ export default function MyEquipmentRentalPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-stone-100 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
           Customer Orders on My Machinery
         </h1>
-        <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
           Monitor customer reservations, dispatch schedules, and payment settlements
         </p>
       </div>
 
       {loading ? (
-        <div className="p-12 text-center text-stone-500">
+        <div className="p-12 text-center text-slate-500">
           <div className="w-8 h-8 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
           <p className="text-sm font-semibold">Loading rental orders...</p>
         </div>
       ) : rentals.length === 0 ? (
-        <div className="p-12 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 text-center space-y-4">
+        <div className="p-12 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 text-center space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-950/60 text-orange-600 flex items-center justify-center mx-auto">
             <Layers className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-bold">No active rental orders</h3>
-          <p className="text-xs text-stone-500 max-w-sm mx-auto">
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">
             When renters book your machinery through Stripe Checkout, their orders will populate here in real time.
           </p>
         </div>
       ) : (
-        <div className="rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm overflow-hidden">
+        <div className="rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-50 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 text-stone-500 uppercase tracking-wider font-bold">
+              <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-zinc-800 text-slate-500 uppercase tracking-wider font-bold">
                 <tr>
                   <th className="px-6 py-4">Customer Information</th>
                   <th className="px-6 py-4">Equipment Information</th>
@@ -108,36 +108,36 @@ export default function MyEquipmentRentalPage() {
               </thead>
               <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                 {rentals.map((item) => (
-                  <tr key={item._id} className="hover:bg-stone-50/50 dark:hover:bg-stone-800/30 transition">
+                  <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition">
                     {/* Customer Info (Rubric Requirement) */}
                     <td className="px-6 py-4">
                       <div>
-                        <p className="font-bold text-stone-900 dark:text-stone-100">
+                        <p className="font-bold text-slate-900 dark:text-slate-100">
                           {item.customerName}
                         </p>
-                        <p className="text-[11px] text-stone-500 font-mono">{item.customerEmail}</p>
-                        <p className="text-[11px] text-stone-400">{item.contactNumber}</p>
+                        <p className="text-[11px] text-slate-500 font-mono">{item.customerEmail}</p>
+                        <p className="text-[11px] text-slate-400">{item.contactNumber}</p>
                       </div>
                     </td>
 
                     {/* Equipment Info (Rubric Requirement) */}
-                    <td className="px-6 py-4 font-bold text-stone-900 dark:text-stone-100">
+                    <td className="px-6 py-4 font-bold text-slate-900 dark:text-slate-100">
                       <p>{item.equipmentName}</p>
-                      <p className="text-[11px] text-stone-400 font-normal truncate max-w-xs">
+                      <p className="text-[11px] text-slate-400 font-normal truncate max-w-xs">
                         Deliver to: {item.deliveryAddress}
                       </p>
                     </td>
 
                     {/* Rental Duration (Rubric Requirement) */}
-                    <td className="px-6 py-4 text-stone-700 dark:text-stone-300">
+                    <td className="px-6 py-4 text-slate-700 dark:text-slate-300">
                       <p className="font-semibold">{item.rentalDuration}</p>
-                      <p className="text-[10px] text-stone-400">
+                      <p className="text-[10px] text-slate-400">
                         {new Date(item.startDate).toLocaleDateString()} - {new Date(item.endDate).toLocaleDateString()}
                       </p>
                     </td>
 
                     {/* Required Quantity (Rubric Requirement) */}
-                    <td className="px-6 py-4 font-bold text-stone-800 dark:text-stone-200">
+                    <td className="px-6 py-4 font-bold text-slate-800 dark:text-slate-200">
                       {item.requiredQuantity} unit(s)
                     </td>
 
@@ -167,7 +167,7 @@ export default function MyEquipmentRentalPage() {
                             ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'
                             : item.bookingStatus === 'confirmed'
                             ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                         }`}
                       >
                         {item.bookingStatus}
@@ -179,7 +179,7 @@ export default function MyEquipmentRentalPage() {
                       <select
                         value={item.bookingStatus}
                         onChange={(e) => handleUpdateStatus(item._id, e.target.value)}
-                        className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-orange-600"
+                        className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-orange-600"
                       >
                         <option value="pending">Pending</option>
                         <option value="confirmed">Confirmed</option>

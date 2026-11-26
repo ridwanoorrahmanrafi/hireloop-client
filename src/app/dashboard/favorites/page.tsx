@@ -57,26 +57,26 @@ export default function FavoritesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-stone-900 dark:text-stone-100 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
           My Favorite Equipment
         </h1>
-        <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
           Machinery and gear saved for upcoming projects and quick reservation
         </p>
       </div>
 
       {loading ? (
-        <div className="p-12 text-center text-stone-500">
+        <div className="p-12 text-center text-slate-500">
           <div className="w-8 h-8 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
           <p className="text-sm font-semibold">Loading saved favorites...</p>
         </div>
       ) : favorites.length === 0 ? (
-        <div className="p-12 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 text-center space-y-4">
+        <div className="p-12 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 text-center space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-500 flex items-center justify-center mx-auto">
             <Heart className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-bold">Your favorites list is empty</h3>
-          <p className="text-xs text-stone-500 max-w-sm mx-auto">
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">
             Click the heart icon on any equipment detail page to bookmark it here for quick booking.
           </p>
           <Link
@@ -87,10 +87,10 @@ export default function FavoritesPage() {
           </Link>
         </div>
       ) : (
-        <div className="rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm overflow-hidden">
+        <div className="rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-stone-50 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800 text-stone-500 uppercase tracking-wider font-bold">
+              <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-zinc-800 text-slate-500 uppercase tracking-wider font-bold">
                 <tr>
                   <th className="px-6 py-4">Equipment</th>
                   <th className="px-6 py-4">Category</th>
@@ -101,8 +101,8 @@ export default function FavoritesPage() {
               </thead>
               <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                 {favorites.map((item) => (
-                  <tr key={item._id} className="hover:bg-stone-50/50 dark:hover:bg-stone-800/30 transition">
-                    <td className="px-6 py-4 font-bold text-stone-900 dark:text-stone-100">
+                  <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition">
+                    <td className="px-6 py-4 font-bold text-slate-900 dark:text-slate-100">
                       <div className="flex items-center gap-3">
                         <img
                           src={item.equipmentImage}
@@ -112,12 +112,12 @@ export default function FavoritesPage() {
                         <span className="line-clamp-1">{item.equipmentName}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-stone-600 dark:text-stone-300">
-                      <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 font-medium">
+                    <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium">
                         {item.category}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-stone-600 dark:text-stone-300">
+                    <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
                       <span className="flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-orange-600" />
                         {item.location}
@@ -129,7 +129,7 @@ export default function FavoritesPage() {
                     <td className="px-6 py-4 text-right space-x-2">
                       <Link
                         href={`/equipment/${item.equipmentId}`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold hover:bg-orange-600 transition"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold hover:bg-orange-600 transition"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View</span>

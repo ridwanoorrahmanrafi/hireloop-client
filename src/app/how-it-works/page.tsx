@@ -38,10 +38,10 @@ export default function HowItWorksPage() {
         <span className="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100 dark:bg-orange-950/60 px-3 py-1 rounded-full">
           Workflow Architecture
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-stone-100 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
           How HireLoop Simplifies Equipment Rental
         </h1>
-        <p className="text-sm text-stone-600 dark:text-stone-400">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           From discovery to on-site delivery, our transparent workflow keeps projects moving without downtime.
         </p>
       </div>
@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
           return (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-white dark:bg-[#1a1816] border border-stone-200 dark:border-stone-800 shadow-sm relative overflow-hidden flex flex-col justify-between"
+              className="p-8 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 shadow-sm relative overflow-hidden flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <span className="text-3xl font-black text-orange-600/30 font-mono">
@@ -61,17 +61,17 @@ export default function HowItWorksPage() {
                 <div className="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-950/60 text-orange-600 flex items-center justify-center">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100">{s.title}</h3>
-                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">{s.desc}</p>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">{s.title}</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{s.desc}</p>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="p-10 rounded-3xl bg-[#2a1b14] text-white text-center space-y-4">
+      <div className="p-10 rounded-3xl bg-[#0f172a] text-white text-center space-y-4">
         <h2 className="text-2xl font-black">Ready to deploy machinery for your next project?</h2>
-        <p className="text-xs text-stone-300 max-w-md mx-auto">
+        <p className="text-xs text-slate-300 max-w-md mx-auto">
           Get started today with zero membership fees. Book on demand or list idle assets.
         </p>
         <Link

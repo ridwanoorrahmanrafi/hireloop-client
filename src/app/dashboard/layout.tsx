@@ -41,10 +41,10 @@ function DashboardLayoutContent({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#faf8f5] dark:bg-[#121110]">
+      <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-[#09090b]">
         <div className="text-center space-y-3">
           <div className="w-10 h-10 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-stone-500">Restoring verified session...</p>
+          <p className="text-sm font-semibold text-slate-500">Restoring verified session...</p>
         </div>
       </div>
     );
@@ -83,7 +83,7 @@ function DashboardLayoutContent({
     role === 'admin' ? adminNav : role === 'owner' ? ownerNav : customerNav;
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex bg-[#faf8f5] dark:bg-[#121110] text-stone-900 dark:text-stone-100">
+    <div className="min-h-[calc(100vh-80px)] flex bg-[#f8fafc] dark:bg-[#09090b] text-slate-900 dark:text-slate-100">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
@@ -94,7 +94,7 @@ function DashboardLayoutContent({
 
       {/* Sidebar Navigation (Matching Video Frame 10 & 11) */}
       <aside
-        className={`fixed lg:sticky top-20 z-40 h-[calc(100vh-80px)] w-64 bg-[#211612] text-stone-200 p-6 flex flex-col justify-between shrink-0 transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed lg:sticky top-20 z-40 h-[calc(100vh-80px)] w-64 bg-[#0f172a] text-slate-200 p-6 flex flex-col justify-between shrink-0 transition-transform duration-300 lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -130,7 +130,7 @@ function DashboardLayoutContent({
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
                     isActive
                       ? 'bg-orange-600 text-white font-bold shadow-md shadow-orange-950/20'
-                      : 'text-stone-300 hover:text-white hover:bg-white/5'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -145,7 +145,7 @@ function DashboardLayoutContent({
         <div className="pt-4 border-t border-white/10 space-y-2">
           <Link
             href="/equipment"
-            className="flex items-center gap-2 text-xs text-stone-400 hover:text-orange-400 transition px-2 py-1.5"
+            className="flex items-center gap-2 text-xs text-slate-400 hover:text-orange-400 transition px-2 py-1.5"
           >
             <Wrench className="w-3.5 h-3.5" />
             <span>Browse Public Catalog</span>
@@ -163,7 +163,7 @@ function DashboardLayoutContent({
       {/* Main Content Area (Full-Width Responsive Dashboard) */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile Header Toggle */}
-        <div className="lg:hidden p-4 bg-white dark:bg-[#1a1816] border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+        <div className="lg:hidden p-4 bg-white dark:bg-[#121215] border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
           <button
             onClick={() => setSidebarOpen(true)}
             className="flex items-center gap-2 text-sm font-bold text-orange-600"
@@ -171,7 +171,7 @@ function DashboardLayoutContent({
             <Menu className="w-5 h-5" />
             <span>Open Dashboard Menu</span>
           </button>
-          <span className="text-xs uppercase font-bold text-stone-400">
+          <span className="text-xs uppercase font-bold text-slate-400">
             {user.role} console
           </span>
         </div>
@@ -190,10 +190,10 @@ export default function DashboardLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#faf8f5] dark:bg-[#121110]">
+        <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] dark:bg-[#09090b]">
           <div className="text-center space-y-3">
             <div className="w-10 h-10 border-4 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-sm font-semibold text-stone-500">Loading workspace...</p>
+            <p className="text-sm font-semibold text-slate-500">Loading workspace...</p>
           </div>
         </div>
       }
