@@ -62,22 +62,18 @@ export default function AdminOverviewPage() {
   }, []);
 
   const stats = data || {
-    totalUsers: 17,
-    totalOwners: 4,
-    totalRenters: 10,
-    totalEquipment: 21,
-    approvedEquipment: 11,
-    pendingApprovals: 10,
-    totalBookings: 21,
-    confirmedBookings: 13,
-    pendingBookings: 4,
-    completedRentals: 4,
-    totalRevenue: 2839,
-    monthlyStats: [
-      { name: 'Sep', bookings: 2, revenue: 380 },
-      { name: 'Oct', bookings: 10, revenue: 1450 },
-      { name: 'Nov', bookings: 9, revenue: 1009 },
-    ],
+    totalUsers: 0,
+    totalOwners: 0,
+    totalRenters: 0,
+    totalEquipment: 0,
+    approvedEquipment: 0,
+    pendingApprovals: 0,
+    totalBookings: 0,
+    confirmedBookings: 0,
+    pendingBookings: 0,
+    completedRentals: 0,
+    totalRevenue: 0,
+    monthlyStats: [],
   };
 
   return (
@@ -172,7 +168,7 @@ export default function AdminOverviewPage() {
           </div>
           <div className="flex items-baseline justify-between pt-1">
             <p className="text-3xl font-black text-slate-900 dark:text-slate-100">
-              ৳{stats.totalRevenue.toLocaleString()}
+              ${stats.totalRevenue.toLocaleString()}
             </p>
             <span className="text-xs font-semibold text-slate-400">
               All-time

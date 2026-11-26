@@ -15,6 +15,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
   const [password, setPassword] = useState('');
+  const [accountRole, setAccountRole] = useState<'customer' | 'owner'>('customer');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -73,7 +74,7 @@ export default function RegisterPage() {
     if (!isPasswordValid) return;
 
     setLoading(true);
-    const success = await register(name, email, password, photoUrl);
+    const success = await register(name, email, password, photoUrl, accountRole);
     setLoading(false);
 
     if (success) {
@@ -203,6 +204,36 @@ export default function RegisterPage() {
                   placeholder="https://example.com/photo.jpg or click 'Upload Image'"
                   className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-orange-600"
                 />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                I want to
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAccountRole('customer')}
+                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition ${
+                    accountRole === 'customer'
+                      ? 'border-orange-600 bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300'
+                      : 'border-slate-300 dark:border-zinc-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-zinc-900'
+                  }`}
+                >
+                  Rent Equipment (Renter)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAccountRole('owner')}
+                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition ${
+                    accountRole === 'owner'
+                      ? 'border-orange-600 bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300'
+                      : 'border-slate-300 dark:border-zinc-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-zinc-900'
+                  }`}
+                >
+                  List Machinery (Owner)
+                </button>
               </div>
             </div>
 

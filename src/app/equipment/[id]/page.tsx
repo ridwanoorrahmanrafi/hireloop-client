@@ -18,6 +18,7 @@ import {
   X,
   FileText,
   AlertTriangle,
+  Star,
 } from 'lucide-react';
 
 interface EquipmentDetail {
@@ -51,6 +52,7 @@ function EquipmentDetailContent({
   const equipmentId = resolvedParams.id;
 
   const [equipment, setEquipment] = useState<EquipmentDetail | null>(null);
+  const [reviews, setReviews] = useState<Array<{ _id?: string; customerName: string; customerImage?: string; rating: number; comment: string; createdAt?: string }>>([]);
   const [loading, setLoading] = useState(true);
   const [isFavorite, setIsFavorite] = useState(false);
   const [favoriteLoading, setFavoriteLoading] = useState(false);
@@ -84,6 +86,11 @@ function EquipmentDetailContent({
         if (user) {
           const favData = await apiFetch<{ isFavorite: boolean }>(`/api/favorites/check/${equipmentId}`);
           setIsFavorite(!!favData?.isFavorite);
+        }
+
+        const revData = await apiFetch<{ reviews: any[] }>(`/api/reviews?equipmentId=${equipmentId}`);
+        if (revData?.reviews) {
+          setReviews(revData.reviews);
         }
       } catch (err) {
         console.warn('Fallback loading detail:', err);
@@ -134,24 +141,42 @@ function EquipmentDetailContent({
     }
   };
 
-  // Calculation helpers
+  // Calculation helpers (matching Daily / Weekly / Monthly billing on backend)
   const calculateDays = () => {
     if (!startDate || !endDate) return 1;
     const s = new Date(startDate);
     const e = new Date(endDate);
-    const diff = Math.ceil(Math.abs(e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24));
+    if (e < s) return 1;
+    const diff = Math.ceil((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24));
     return diff <= 0 ? 1 : diff;
   };
 
   const days = calculateDays();
+  const billingUnits =
+    equipment?.rentalType === 'Weekly'
+      ? Math.max(1, Math.ceil(days / 7))
+      : equipment?.rentalType === 'Monthly'
+      ? Math.max(1, Math.ceil(days / 30))
+      : days;
+  const billingUnitName =
+    equipment?.rentalType === 'Weekly'
+      ? 'week(s)'
+      : equipment?.rentalType === 'Monthly'
+      ? 'month(s)'
+      : 'day(s)';
   const unitPrice = equipment?.rentalPrice || 0;
-  const calculatedTotal = days * unitPrice * requiredQuantity;
+  const calculatedTotal = billingUnits * unitPrice * requiredQuantity;
 
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!startDate || !endDate) {
       Swal.fire({ icon: 'warning', title: 'Missing Dates', text: 'Please select rental start and end dates.' });
+      return;
+    }
+
+    if (new Date(endDate) < new Date(startDate)) {
+      Swal.fire({ icon: 'warning', title: 'Invalid Date Range', text: 'Rental end date cannot be earlier than start date.' });
       return;
     }
 
@@ -313,6 +338,51 @@ function EquipmentDetailContent({
                 'Equipment must be operated by certified personnel. Standard insurance coverage included. The renter is responsible for daily fuel, fluid inspection, and returning the machine in cleaned operational condition.'}
             </p>
           </div>
+
+          {/* Verified Renter Reviews */}
+          <div className="p-8 rounded-3xl bg-white dark:bg-[#121215] border border-slate-200 dark:border-zinc-800 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-slate-900 dark:text-slate-100 font-bold text-lg">
+                <Star className="w-5 h-5 text-amber-500 fill-current" />
+                <span>Verified Renter Reviews ({reviews.length})</span>
+              </div>
+            </div>
+            {reviews.length === 0 ? (
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                No reviews yet for this equipment. Renters can submit a verified review from My Rentals after booking.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {reviews.map((rev, idx) => (
+                  <div
+                    key={rev._id || idx}
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200/70 dark:border-zinc-800 space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                          {rev.customerName}
+                        </span>
+                        <div className="flex items-center gap-0.5 text-amber-500">
+                          {Array.from({ length: rev.rating || 5 }).map((_, s) => (
+                            <Star key={s} className="w-3 h-3 fill-current" />
+                          ))}
+                        </div>
+                      </div>
+                      {rev.createdAt && (
+                        <span className="text-[10px] text-slate-400">
+                          {new Date(rev.createdAt).toLocaleDateString()}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {rev.comment}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Right Column: Pricing, Owner info & Book CTA */}
@@ -324,7 +394,7 @@ function EquipmentDetailContent({
               </span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-4xl font-black text-orange-600">
-                  ৳{equipment.rentalPrice}
+                  ${equipment.rentalPrice}
                 </span>
                 <span className="text-sm text-slate-500 font-semibold">
                   / {equipment.rentalType}
@@ -494,15 +564,19 @@ function EquipmentDetailContent({
               <div className="p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/40 space-y-2">
                 <div className="flex justify-between text-xs text-slate-600 dark:text-slate-300">
                   <span>Calculated Duration:</span>
-                  <span className="font-bold">{days} day(s)</span>
+                  <span className="font-bold">
+                    {days} day(s) ({billingUnits} {billingUnitName})
+                  </span>
                 </div>
                 <div className="flex justify-between text-xs text-slate-600 dark:text-slate-300">
                   <span>Rate:</span>
-                  <span>৳{unitPrice} x {requiredQuantity} unit(s) x {days} day(s)</span>
+                  <span>
+                    ${unitPrice} x {requiredQuantity} unit(s) x {billingUnits} {billingUnitName}
+                  </span>
                 </div>
                 <div className="flex justify-between text-base font-black text-orange-700 dark:text-orange-400 pt-2 border-t border-orange-200 dark:border-orange-800/40">
                   <span>Total Payable:</span>
-                  <span>৳{calculatedTotal}</span>
+                  <span>${calculatedTotal}</span>
                 </div>
               </div>
 

@@ -292,7 +292,7 @@ export default function HomePage() {
                   <p className="text-xs text-slate-500">On-Time Uptime</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-black text-slate-900 dark:text-slate-100">৳0</p>
+                  <p className="text-2xl font-black text-slate-900 dark:text-slate-100">$0</p>
                   <p className="text-xs text-slate-500">Hidden Fees</p>
                 </div>
               </div>
@@ -404,7 +404,7 @@ export default function HomePage() {
                   <div className="flex items-baseline justify-between pt-2 border-t border-slate-100 dark:border-zinc-800">
                     <div>
                       <span className="text-2xl font-black text-orange-600">
-                        ৳{item.rentalPrice}
+                        ${item.rentalPrice}
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                         {' '}/ {item.rentalType}

@@ -260,7 +260,7 @@ function EquipmentCatalogContent() {
               className="w-48 accent-orange-600 cursor-pointer"
             />
             <span className="text-xs font-bold text-orange-600">
-              Up to ৳{maxPrice}
+              Up to ${maxPrice}
             </span>
           </div>
 
@@ -335,7 +335,7 @@ function EquipmentCatalogContent() {
                   <div className="flex items-baseline justify-between pt-3 border-t border-slate-100 dark:border-zinc-800">
                     <div>
                       <span className="text-2xl font-black text-orange-600">
-                        ৳{item.rentalPrice}
+                        ${item.rentalPrice}
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                         {' '}/ {item.rentalType}

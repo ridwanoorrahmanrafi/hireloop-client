@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, ArrowRight, Home, CreditCard } from 'lucide-react';
+import { CheckCircle2, ArrowRight, CreditCard } from 'lucide-react';
 
 function PaymentSuccessContent() {
   const searchParams = useSearchParams();
@@ -16,7 +16,6 @@ function PaymentSuccessContent() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Trigger festive celebration confetti
     try {
       confetti({
         particleCount: 80,
@@ -42,7 +41,7 @@ function PaymentSuccessContent() {
           setBooking(res.booking);
         }
       } catch (err) {
-        console.warn('Payment record sync fallback:', err);
+        console.warn('Payment record sync notice:', err);
       } finally {
         setLoading(false);
       }
@@ -54,7 +53,6 @@ function PaymentSuccessContent() {
   return (
     <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-[#f8fafc] dark:bg-[#09090b]">
       <div className="w-full max-w-lg bg-white dark:bg-[#121215] rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-zinc-800 shadow-2xl text-center space-y-6">
-        {/* Success Icon (Matching Video Frame 8) */}
         <div className="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-inner">
           <CheckCircle2 className="w-10 h-10" />
         </div>
@@ -71,57 +69,62 @@ function PaymentSuccessContent() {
           </p>
         </div>
 
-        {/* Booking Details Card (Matching Video Frame 8) */}
-        <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-zinc-800 text-left space-y-3 text-xs">
-          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
-            <span className="text-slate-500">Booking ID:</span>
-            <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
-              {bookingId || '6af9d966ba7c5e98d0964ef6'}
-            </span>
+        {loading ? (
+          <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-zinc-800">
+            <div className="w-6 h-6 border-2 border-orange-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <p className="text-xs text-slate-500">Verifying transaction details...</p>
           </div>
+        ) : (
+          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-zinc-800 text-left space-y-3 text-xs">
+            <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+              <span className="text-slate-500">Booking ID:</span>
+              <span className="font-mono font-bold text-slate-900 dark:text-slate-100">
+                {booking?._id || bookingId || 'Confirmed'}
+              </span>
+            </div>
 
-          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
-            <span className="text-slate-500">Equipment:</span>
-            <span className="font-bold text-slate-900 dark:text-slate-100">
-              {booking?.equipmentName || 'Certified Rental Machinery'}
-            </span>
-          </div>
+            <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+              <span className="text-slate-500">Equipment:</span>
+              <span className="font-bold text-slate-900 dark:text-slate-100">
+                {booking?.equipmentName || 'Rental Equipment'}
+              </span>
+            </div>
 
-          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
-            <span className="text-slate-500">Rental Duration:</span>
-            <span className="font-bold text-slate-900 dark:text-slate-100">
-              {booking?.rentalDuration || '1 week'}
-            </span>
-          </div>
+            <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+              <span className="text-slate-500">Rental Duration:</span>
+              <span className="font-bold text-slate-900 dark:text-slate-100">
+                {booking?.rentalDuration || 'Confirmed Term'}
+              </span>
+            </div>
 
-          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
-            <span className="text-slate-500">Quantity Reserved:</span>
-            <span className="font-bold text-slate-900 dark:text-slate-100">
-              {booking?.requiredQuantity || 1} unit
-            </span>
-          </div>
+            <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+              <span className="text-slate-500">Quantity Reserved:</span>
+              <span className="font-bold text-slate-900 dark:text-slate-100">
+                {booking?.requiredQuantity || 1} unit(s)
+              </span>
+            </div>
 
-          <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
-            <span className="text-slate-500">Payment Status:</span>
-            <span className="font-bold text-emerald-600 uppercase tracking-wider">
-              Paid via Stripe
-            </span>
-          </div>
+            <div className="flex justify-between border-b border-slate-200 dark:border-zinc-800 pb-2">
+              <span className="text-slate-500">Payment Status:</span>
+              <span className="font-bold text-emerald-600 uppercase tracking-wider">
+                {booking?.paymentStatus === 'paid' ? 'Paid via Stripe' : 'Confirmed'}
+              </span>
+            </div>
 
-          <div className="flex justify-between pt-1 text-sm font-black text-slate-900 dark:text-slate-100">
-            <span>Total Paid:</span>
-            <span className="text-orange-600">
-              ৳{booking?.totalAmount || '350'}
-            </span>
+            <div className="flex justify-between pt-1 text-sm font-black text-slate-900 dark:text-slate-100">
+              <span>Total Paid:</span>
+              <span className="text-orange-600">
+                ${booking?.totalAmount ?? 0}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
         <p className="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
           <CreditCard className="w-3.5 h-3.5" />
           <span>Guaranteed rental booking backed by HireLoop customer protection</span>
         </p>
 
-        {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             href="/dashboard/rentals"

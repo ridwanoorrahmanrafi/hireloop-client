@@ -19,7 +19,7 @@ interface AuthContextType {
   token: string | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<boolean>;
-  register: (name: string, email: string, password: string, image?: string) => Promise<boolean>;
+  register: (name: string, email: string, password: string, image?: string, role?: 'customer' | 'owner') => Promise<boolean>;
   googleLogin: (name?: string, email?: string, image?: string) => Promise<boolean>;
   quickLogin: (role: 'admin' | 'owner' | 'customer') => Promise<void>;
   logout: () => void;
@@ -112,11 +112,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const register = async (name: string, email: string, password: string, image?: string): Promise<boolean> => {
+  const register = async (
+    name: string,
+    email: string,
+    password: string,
+    image?: string,
+    role: 'customer' | 'owner' = 'customer'
+  ): Promise<boolean> => {
     try {
       const data = await apiFetch('/api/auth/register', {
         method: 'POST',
-        body: JSON.stringify({ name, email, password, image }),
+        body: JSON.stringify({ name, email, password, image, role }),
       });
 
       saveAuthSession(data.token, data.user);

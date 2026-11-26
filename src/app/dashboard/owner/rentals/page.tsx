@@ -143,7 +143,7 @@ export default function MyEquipmentRentalPage() {
 
                     {/* Booking Amount (Rubric Requirement) */}
                     <td className="px-6 py-4 font-black text-orange-600 text-sm">
-                      ৳{item.totalAmount}
+                      ${item.totalAmount}
                     </td>
 
                     {/* Payment Status (Rubric Requirement) */}

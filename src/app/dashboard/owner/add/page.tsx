@@ -197,7 +197,7 @@ export default function AddEquipmentPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
-                Rental Price (৳ / $) *
+                Rental Price ($ USD) *
               </label>
               <input
                 type="number"

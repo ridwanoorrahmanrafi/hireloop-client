@@ -3,12 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
+import Swal from 'sweetalert2';
 import {
   CalendarCheck,
   Eye,
   CreditCard,
-  Clock,
-  AlertCircle,
+  Star,
+  XCircle,
+  X,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -30,27 +32,111 @@ interface BookingRecord {
 export default function MyRentalsPage() {
   const [rentals, setRentals] = useState<BookingRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [payingId, setPayingId] = useState<string | null>(null);
+
+  // Review Modal State
+  const [reviewBooking, setReviewBooking] = useState<BookingRecord | null>(null);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
 
   // Pagination States (Rubric: Optional Requirement 1)
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 5;
 
-  useEffect(() => {
-    const fetchMyRentals = async () => {
-      try {
-        const data = await apiFetch<{ bookings: BookingRecord[] }>('/api/bookings/my');
-        if (data?.bookings) {
-          setRentals(data.bookings);
-        }
-      } catch (err) {
-        console.warn('Failed to fetch rentals:', err);
-      } finally {
-        setLoading(false);
+  const fetchMyRentals = async () => {
+    try {
+      const data = await apiFetch<{ bookings: BookingRecord[] }>('/api/bookings/my');
+      if (data?.bookings) {
+        setRentals(data.bookings);
       }
-    };
+    } catch (err) {
+      console.warn('Failed to fetch rentals:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  useEffect(() => {
     fetchMyRentals();
   }, []);
+
+  const handlePayNow = async (booking: BookingRecord) => {
+    setPayingId(booking._id);
+    try {
+      const stripeRes = await apiFetch('/api/payments/create-checkout-session', {
+        method: 'POST',
+        body: JSON.stringify({
+          bookingId: booking._id,
+          successUrl: `${window.location.origin}/payment/success?booking_id=${booking._id}`,
+          cancelUrl: `${window.location.origin}/dashboard/rentals`,
+        }),
+      });
+      if (stripeRes?.url) {
+        window.location.href = stripeRes.url;
+      }
+    } catch (err: any) {
+      Swal.fire({ icon: 'error', title: 'Checkout Failed', text: err.message });
+      setPayingId(null);
+    }
+  };
+
+  const handleCancelBooking = async (booking: BookingRecord) => {
+    const confirm = await Swal.fire({
+      title: 'Cancel Pending Booking?',
+      text: `Are you sure you want to cancel your reservation for "${booking.equipmentName}"?`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#ea580c',
+      confirmButtonText: 'Yes, Cancel Booking',
+    });
+    if (!confirm.isConfirmed) return;
+
+    try {
+      await apiFetch(`/api/bookings/status/${booking._id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ bookingStatus: 'cancelled' }),
+      });
+      setRentals((prev) =>
+        prev.map((r) => (r._id === booking._id ? { ...r, bookingStatus: 'cancelled' } : r))
+      );
+      Swal.fire({ icon: 'success', title: 'Booking Cancelled', timer: 1400, showConfirmButton: false });
+    } catch (err: any) {
+      Swal.fire({ icon: 'error', title: 'Cancel Failed', text: err.message });
+    }
+  };
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reviewBooking || !reviewComment.trim()) return;
+
+    setSubmittingReview(true);
+    try {
+      await apiFetch('/api/reviews', {
+        method: 'POST',
+        body: JSON.stringify({
+          equipmentId: reviewBooking.equipmentId,
+          equipmentName: reviewBooking.equipmentName,
+          rating: reviewRating,
+          comment: reviewComment.trim(),
+        }),
+      });
+      setReviewBooking(null);
+      setReviewComment('');
+      setReviewRating(5);
+      Swal.fire({
+        icon: 'success',
+        title: 'Thank You!',
+        text: 'Your verified review has been published.',
+        timer: 1600,
+        showConfirmButton: false,
+      });
+    } catch (err: any) {
+      Swal.fire({ icon: 'error', title: 'Review Failed', text: err.message });
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   const totalPages = Math.max(1, Math.ceil(rentals.length / pageSize));
   const paginatedRentals = rentals.slice(
@@ -65,7 +151,7 @@ export default function MyRentalsPage() {
           My Rental Bookings
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Review your equipment reservation history, rental timeframes, and Stripe payment status
+          Review your equipment reservation history, complete pending Stripe payments, or leave verified reviews
         </p>
       </div>
 
@@ -103,10 +189,10 @@ export default function MyRentalsPage() {
                   <th className="px-6 py-4">Total Amount</th>
                   <th className="px-6 py-4">Payment Status</th>
                   <th className="px-6 py-4">Booking Status</th>
-                  <th className="px-6 py-4">Action</th>
+                  <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
                 {paginatedRentals.map((item) => (
                   <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition">
                     <td className="px-6 py-4 font-bold text-slate-900 dark:text-slate-100">
@@ -131,7 +217,7 @@ export default function MyRentalsPage() {
                       {new Date(item.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 font-black text-orange-600 text-sm">
-                      ৳{item.totalAmount}
+                      ${item.totalAmount}
                     </td>
                     <td className="px-6 py-4">
                       <span
@@ -151,13 +237,45 @@ export default function MyRentalsPage() {
                             ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300'
                             : item.bookingStatus === 'confirmed'
                             ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                            : item.bookingStatus === 'cancelled'
+                            ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                         }`}
                       >
                         {item.bookingStatus}
                       </span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
+                      {item.paymentStatus !== 'paid' && item.bookingStatus === 'pending' && (
+                        <>
+                          <button
+                            onClick={() => handlePayNow(item)}
+                            disabled={payingId === item._id}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold transition disabled:opacity-50"
+                          >
+                            <CreditCard className="w-3 h-3" />
+                            <span>{payingId === item._id ? 'Opening...' : 'Pay Now'}</span>
+                          </button>
+                          <button
+                            onClick={() => handleCancelBooking(item)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-300 dark:border-red-900 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 font-bold transition"
+                          >
+                            <XCircle className="w-3 h-3" />
+                            <span>Cancel</span>
+                          </button>
+                        </>
+                      )}
+
+                      {item.paymentStatus === 'paid' && (
+                        <button
+                          onClick={() => setReviewBooking(item)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-200 font-bold transition"
+                        >
+                          <Star className="w-3 h-3 fill-current" />
+                          <span>Review</span>
+                        </button>
+                      )}
+
                       <Link
                         href={`/equipment/${item.equipmentId}`}
                         className="inline-flex items-center gap-1 text-orange-600 font-bold hover:underline"
@@ -226,6 +344,84 @@ export default function MyRentalsPage() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* LEAVE REVIEW MODAL */}
+      {reviewBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="relative w-full max-w-md rounded-3xl bg-white dark:bg-[#121215] p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-zinc-800 space-y-5">
+            <button
+              onClick={() => setReviewBooking(null)}
+              className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-600"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div>
+              <h3 className="text-xl font-black text-slate-900 dark:text-slate-100">
+                Rate Your Rental Experience
+              </h3>
+              <p className="text-xs text-slate-500 mt-1">{reviewBooking.equipmentName}</p>
+            </div>
+
+            <form onSubmit={handleReviewSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                  Rating
+                </label>
+                <div className="flex items-center gap-2">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setReviewRating(star)}
+                      className="p-1.5 rounded-lg hover:scale-110 transition"
+                    >
+                      <Star
+                        className={`w-6 h-6 ${
+                          star <= reviewRating
+                            ? 'text-amber-500 fill-current'
+                            : 'text-slate-300 dark:text-zinc-700'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  Your Review
+                </label>
+                <textarea
+                  rows={3}
+                  required
+                  value={reviewComment}
+                  onChange={(e) => setReviewComment(e.target.value)}
+                  placeholder="Share equipment condition, performance, and owner responsiveness..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-600"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setReviewBooking(null)}
+                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-zinc-700 text-xs font-bold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submittingReview}
+                  className="px-5 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold disabled:opacity-50"
+                >
+                  {submittingReview ? 'Submitting...' : 'Submit Review'}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </div>

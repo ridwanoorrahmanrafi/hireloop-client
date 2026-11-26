@@ -124,7 +124,7 @@ export default function FavoritesPage() {
                       </span>
                     </td>
                     <td className="px-6 py-4 font-black text-orange-600 text-sm">
-                      ৳{item.rentalPrice} / {item.rentalType}
+                      ${item.rentalPrice} / {item.rentalType}
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
                       <Link

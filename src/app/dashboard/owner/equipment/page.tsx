@@ -203,7 +203,7 @@ export default function MyEquipmentPage() {
                       </span>
                     </td>
                     <td className="px-6 py-4 font-black text-orange-600 text-sm">
-                      ৳{item.rentalPrice} / {item.rentalType}
+                      ${item.rentalPrice} / {item.rentalType}
                     </td>
                     <td className="px-6 py-4 text-slate-800 dark:text-slate-200 font-semibold">
                       {item.availableQuantity} units
@@ -287,7 +287,7 @@ export default function MyEquipmentPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
-                    Rental Price (৳)
+                    Rental Price ($ USD)
                   </label>
                   <input
                     type="number"

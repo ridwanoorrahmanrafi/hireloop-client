@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
+import { apiFetch } from '@/lib/api';
 import { Mail, Phone, MapPin, Send, MessageSquare } from 'lucide-react';
 
 export default function ContactPage() {
@@ -11,11 +12,14 @@ export default function ContactPage() {
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
-    setTimeout(() => {
-      setSending(false);
+    try {
+      await apiFetch('/api/contact', {
+        method: 'POST',
+        body: JSON.stringify({ name, email, subject, message }),
+      });
       Swal.fire({
         icon: 'success',
         title: 'Message Transmitted!',
@@ -25,7 +29,15 @@ export default function ContactPage() {
       setEmail('');
       setSubject('');
       setMessage('');
-    }, 600);
+    } catch (err: any) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Submission Failed',
+        text: err.message || 'Could not transmit inquiry. Please try again.',
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (

@@ -111,7 +111,7 @@ export default function AllRentalsAdminPage() {
 
                     {/* Booking Amount (Rubric Specification) */}
                     <td className="px-6 py-4 font-black text-orange-600 text-sm">
-                      ৳{r.totalAmount}
+                      ${r.totalAmount}
                     </td>
 
                     {/* Payment Status (Rubric Specification) */}
