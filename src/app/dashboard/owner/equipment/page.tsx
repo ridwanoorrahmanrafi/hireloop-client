@@ -197,18 +197,18 @@ export default function MyEquipmentPage() {
                         <span className="line-clamp-1">{item.name}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
-                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="inline-block whitespace-nowrap px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 font-medium">
                         {item.category}
                       </span>
                     </td>
-                    <td className="px-6 py-4 font-black text-orange-600 text-sm">
+                    <td className="px-6 py-4 font-black text-orange-600 text-sm whitespace-nowrap">
                       ${item.rentalPrice} / {item.rentalType}
                     </td>
-                    <td className="px-6 py-4 text-slate-800 dark:text-slate-200 font-semibold">
+                    <td className="px-6 py-4 text-slate-800 dark:text-slate-200 font-semibold whitespace-nowrap">
                       {item.availableQuantity} units
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <span
                         className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                           item.status === 'approved'
@@ -221,31 +221,33 @@ export default function MyEquipmentPage() {
                         {item.status || 'pending'}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-right space-x-2">
-                      <Link
-                        href={`/equipment/${item._id}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-orange-600 font-bold transition"
-                        title="View Details"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>View</span>
-                      </Link>
-                      <button
-                        onClick={() => openEditModal(item)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition text-slate-700 dark:text-slate-300"
-                        title="Update Equipment"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                        <span>Update</span>
-                      </button>
-                      <button
-                        onClick={() => handleDelete(item._id, item.name)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 font-bold transition"
-                        title="Delete Equipment"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Delete</span>
-                      </button>
+                    <td className="px-6 py-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <Link
+                          href={`/equipment/${item._id}`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-200 hover:text-orange-600 font-bold transition"
+                          title="View Details"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>View</span>
+                        </Link>
+                        <button
+                          onClick={() => openEditModal(item)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 font-bold transition text-slate-700 dark:text-slate-300"
+                          title="Update Equipment"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                          <span>Update</span>
+                        </button>
+                        <button
+                          onClick={() => handleDelete(item._id, item.name)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 font-bold transition"
+                          title="Delete Equipment"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

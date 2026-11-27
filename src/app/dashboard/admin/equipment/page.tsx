@@ -210,10 +210,10 @@ export default function AllEquipmentAdminPage() {
                   <th className="px-6 py-4 text-right">Approval Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
                 {equipment.map((item) => (
-                  <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition">
-                    <td className="px-6 py-4 font-bold text-slate-900 dark:text-slate-100">
+                  <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-zinc-800/30 transition">
+                    <td className="px-6 py-4 font-bold text-slate-900 dark:text-slate-100 min-w-[220px]">
                       <div className="flex items-center gap-3">
                         <img
                           src={item.image}
@@ -223,18 +223,18 @@ export default function AllEquipmentAdminPage() {
                         <span className="line-clamp-1">{item.name}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
-                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="inline-block whitespace-nowrap px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 font-medium">
                         {item.category}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-slate-500 font-mono">
+                    <td className="px-6 py-4 text-slate-600 dark:text-slate-400 font-mono whitespace-nowrap">
                       {item.ownerEmail}
                     </td>
-                    <td className="px-6 py-4 font-black text-orange-600 text-sm">
+                    <td className="px-6 py-4 font-black text-orange-600 text-sm whitespace-nowrap">
                       ${item.rentalPrice}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <span
                         className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                           item.status === 'approved'
@@ -247,55 +247,57 @@ export default function AllEquipmentAdminPage() {
                         {item.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-right space-x-1.5">
-                      <Link
-                        href={`/equipment/${item._id}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-orange-600 font-bold transition"
-                        title="View Full Details"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>View</span>
-                      </Link>
-
-                      {/* Admin Update Action (Rubric Requirement) */}
-                      <button
-                        onClick={() => openEditModal(item)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold transition text-slate-700 dark:text-slate-300"
-                        title="Update Equipment"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                        <span>Update</span>
-                      </button>
-
-                      {item.status !== 'approved' && (
-                        <button
-                          onClick={() => handleUpdateStatus(item._id, 'approved')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition"
-                          title="Approve Equipment"
+                    <td className="px-6 py-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        <Link
+                          href={`/equipment/${item._id}`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-200 hover:text-orange-600 font-bold transition"
+                          title="View Full Details"
                         >
-                          <CheckCircle className="w-3.5 h-3.5" />
-                          <span>Approve</span>
-                        </button>
-                      )}
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>View</span>
+                        </Link>
 
-                      {item.status !== 'rejected' && (
+                        {/* Admin Update Action (Rubric Requirement) */}
                         <button
-                          onClick={() => handleUpdateStatus(item._id, 'rejected')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-400 text-amber-700 hover:bg-amber-50 font-bold transition"
-                          title="Reject Equipment"
+                          onClick={() => openEditModal(item)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 font-bold transition text-slate-700 dark:text-slate-300"
+                          title="Update Equipment"
                         >
-                          <XCircle className="w-3.5 h-3.5" />
-                          <span>Reject</span>
+                          <Edit3 className="w-3.5 h-3.5" />
+                          <span>Update</span>
                         </button>
-                      )}
 
-                      <button
-                        onClick={() => handleDelete(item._id, item.name)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
-                        title="Delete Equipment"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                        {item.status !== 'approved' && (
+                          <button
+                            onClick={() => handleUpdateStatus(item._id, 'approved')}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition"
+                            title="Approve Equipment"
+                          >
+                            <CheckCircle className="w-3.5 h-3.5" />
+                            <span>Approve</span>
+                          </button>
+                        )}
+
+                        {item.status !== 'rejected' && (
+                          <button
+                            onClick={() => handleUpdateStatus(item._id, 'rejected')}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-500/60 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 font-bold transition"
+                            title="Reject Equipment"
+                          >
+                            <XCircle className="w-3.5 h-3.5" />
+                            <span>Reject</span>
+                          </button>
+                        )}
+
+                        <button
+                          onClick={() => handleDelete(item._id, item.name)}
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
+                          title="Delete Equipment"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
