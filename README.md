@@ -4,16 +4,16 @@
 **HireLoop** is a modern, high-performance web platform built to connect equipment owners and verified renters. It allows equipment owners to monetize idle construction machinery, cinema gear, agricultural tractors, and commercial vehicles, while enabling contractors and creative professionals to discover, filter, and reserve certified equipment with insured Stripe payment checkout.
 
 ## 🌐 Live Website & Links
-- **Live Website:** `https://hireloop-client.vercel.app` (or Netlify / Firebase deployment)
-- **Server API:** `https://hireloop-server.vercel.app`
-- **Client Repository:** `https://github.com/<username>/hireloop-client`
-- **Server Repository:** `https://github.com/<username>/hireloop-server`
+- **Live Website:** https://hireloop-client-brown.vercel.app
+- **Server API:** https://hireloop-server-xi-black.vercel.app
+- **Client Repository:** https://github.com/ridwanoorrahmanrafi/hireloop-client
+- **Server Repository:** https://github.com/ridwanoorrahmanrafi/hireloop-server
 
 ## 🔑 Administrative & Demo Credentials
 - **Platform Admin:** `admin@rentalhub.com` | Password: `Admin123`
 - **Equipment Owner:** `owner@rentalhub.com` | Password: `Owner123`
 - **Verified Customer:** `customer@rentalhub.com` | Password: `Customer123`
-*(Quick one-click Demo buttons are also integrated directly into the Navbar for examiner convenience!)*
+*(Quick one-click assessment buttons are available on the `/login` page for examiner convenience.)*
 
 ---
 
@@ -70,8 +70,10 @@
 - `tailwindcss`: Utility-first design system with customized warm industrial palette.
 - `framer-motion`: Smooth declarative hero, category, and catalog animations.
 - `recharts`: Data visualization library powering Admin and Owner analytics velocity charts.
+- `firebase`: Official Firebase Authentication SDK for Google Social Sign-In.
 - `lucide-react`: Modern vector icon library.
 - `sweetalert2`: Beautiful alerts for registration, login, and status feedback.
+- `react-hot-toast`: Lightweight toast notifications.
 - `canvas-confetti`: Celebratory confetti animations on Stripe payment confirmation.
 
 ---
